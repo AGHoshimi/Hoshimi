@@ -64,7 +64,7 @@ window.$docsify = {
   name: 'Hoshimi 文档',
   nameLink: '#/',
   // 修改文档内容时同步更新，格式为 YYYY-MM-DD。
-  docsUpdatedAt: '2026-12-06',
+  docsUpdatedAt: '2026-12-19',
   homepage: 'README.md',
   loadSidebar: true,
   loadNavbar: true,
@@ -82,7 +82,7 @@ window.$docsify = {
   executeScript: false,
   search: {
     paths: [
-      '/', '/quickstart', '/no-companion-account', '/startup', '/features', '/update', '/backup',
+      '/', '/android', '/quickstart', '/no-companion-account', '/startup', '/features', '/update', '/backup',
       '/switch-official', '/official-import', '/gm', '/remote', '/advanced',
       '/diagnostics', '/troubleshooting', '/reporting', '/about'
     ],
@@ -90,7 +90,7 @@ window.$docsify = {
     noData: '没有找到相关内容',
     depth: 3,
     maxAge: 86400000,
-    namespace: 'hoshimi-docs-v2'
+    namespace: 'hoshimi-docs-v3'
   },
   plugins: [installCodeCopy, installDocsUpdatedAt]
 };

@@ -1,5 +1,7 @@
 # 更新指南
 
+**安卓手机**请看[更新伴侣和游戏](android.md#更新或回官服)。以下步骤适用于 Windows。
+
 ## 1. 下载新版
 
 从 [GitHub Releases](https://github.com/Enigfrank/Hoshimi/releases) 下载 `Hoshimi-windows-amd64-v[版本号].zip`，先阅读更新说明和客户端要求。
