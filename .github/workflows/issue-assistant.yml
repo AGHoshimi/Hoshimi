@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       issue_number:
-        description: '仅预览：填写 Issue 编号，不发布回复或修改标签'
+        description: '仅预览：填写 Issue 编号, 不发布回复或修改标签'
         required: true
         type: string
 

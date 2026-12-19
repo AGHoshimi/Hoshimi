@@ -1,4 +1,4 @@
-"""仅访问预先配置的 JSON API，不跟随携带凭据的重定向。"""
+"""仅访问预先配置的 JSON API, 不跟随携带凭据的重定向."""
 
 import json
 import urllib.error
@@ -7,18 +7,18 @@ import urllib.request
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
-    """禁止将鉴权请求重定向到其他地址。"""
+    """禁止将鉴权请求重定向到其他地址."""
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        """让重定向作为 HTTP 错误返回，避免转发 Authorization。"""
+        """让重定向作为 HTTP 错误返回, 避免转发 Authorization."""
         return
 
 
 class JsonAPI:
-    """以固定地址和凭据发送 JSON 请求。"""
+    """以固定地址和凭据发送 JSON 请求."""
 
     def __init__(self, base_url, token, *, github=False):
-        """校验 HTTPS 地址；日志与异常均不包含凭据或响应正文。"""
+        """校验 HTTPS 地址；日志与异常均不包含凭据或响应正文."""
         parsed = urllib.parse.urlsplit(base_url)
         if (parsed.scheme != "https" or not parsed.hostname or parsed.username
                 or parsed.password or parsed.query or parsed.fragment):
@@ -36,7 +36,7 @@ class JsonAPI:
         self.opener = urllib.request.build_opener(NoRedirect())
 
     def request(self, path, *, method="GET", data=None, allow_missing=False):
-        """发送单次请求；仅允许调用者明确接受的 404，其他错误终止操作。"""
+        """发送单次请求；仅允许调用者明确接受的 404, 其他错误终止操作."""
         headers = dict(self.headers)
         payload = None
         if data is not None:
@@ -59,7 +59,7 @@ class JsonAPI:
             raise RuntimeError(f"{method} 请求失败：连接异常或超时") from None
 
     def pages(self, path):
-        """按 GitHub 的每页 100 条规则完整读取列表。"""
+        """按 GitHub 的每页 100 条规则完整读取列表."""
         result = []
         page = 1
         while True:

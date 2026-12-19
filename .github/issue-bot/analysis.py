@@ -1,4 +1,4 @@
-"""读取公开文档并验证模型生成的答复与分类。"""
+"""读取公开文档并验证模型生成的答复与分类."""
 
 import html
 import json
@@ -16,7 +16,7 @@ AREA_LABELS = {
 
 
 def documents(root):
-    """读取本次检出中的公开 Markdown，排除导航和网页资源。"""
+    """读取本次检出中的公开 Markdown, 排除导航和网页资源."""
     paths = [root / "README.md", root / "REPORTING.md"]
     paths.extend(sorted((root / "docs").glob("*.md")))
     return {
@@ -26,7 +26,7 @@ def documents(root):
 
 
 def text_field(value, name, limit):
-    """约束展示字段，拒绝模型自带链接、HTML 和回复状态标记。"""
+    """约束展示字段, 拒绝模型自带链接、HTML 和回复状态标记."""
     if (not isinstance(value, str) or not value.strip() or len(value) > limit
             or re.search(r"https?://|\]\s*\(|<|>", value, re.IGNORECASE)):
         raise ValueError(f"模型字段 {name} 不符合格式要求")
@@ -34,7 +34,7 @@ def text_field(value, name, limit):
 
 
 def validate(result, docs):
-    """校验结构、标签数量和引用原文；模型不直接决定 API 操作。"""
+    """校验结构、标签数量和引用原文；模型不直接决定 API 操作."""
     if not isinstance(result, dict):
         raise TypeError("模型结果不是 JSON 对象")
     expected = {"summary", "steps", "questions", "needs_maintainer",
@@ -74,7 +74,7 @@ def validate(result, docs):
 
 
 def analyze(issue, comments, docs, env):
-    """通过现有 OpenAI 兼容接口生成一次受文档约束的答复。"""
+    """通过现有 OpenAI 兼容接口生成一次受文档约束的答复."""
     base = env.get("PR_AGENT_API_BASE", "").rstrip("/")
     model = env.get("PR_AGENT_MODEL", "")
     if not base or not model:
@@ -103,17 +103,17 @@ def analyze(issue, comments, docs, env):
     })
     choice = response["choices"][0]
     if choice.get("finish_reason") != "stop":
-        raise ValueError("模型答复未完整生成，未发布任何回复")
+        raise ValueError("模型答复未完整生成, 未发布任何回复")
     return validate(json.loads(choice["message"]["content"]), docs)
 
 
 def safe_text(text):
-    """转义 HTML 并避免自动回复意外提及 GitHub 用户。"""
+    """转义 HTML 并避免自动回复意外提及 GitHub 用户."""
     return html.escape(text, quote=False).replace("@", "＠")
 
 
 def render(result, docs, repo, ref, labels):
-    """生成中文答复；文档链接和行号由可信检出内容构造。"""
+    """生成中文答复；文档链接和行号由可信检出内容构造."""
     lines = ["**Hoshimi Issue 助手**", "", safe_text(result["summary"])]
     for step in result["steps"]:
         source = step["source"]
@@ -125,7 +125,7 @@ def render(result, docs, repo, ref, labels):
         lines.extend(["", "请补充以下信息："])
         lines.extend(f"- {safe_text(question)}" for question in result["questions"])
     if result["needs_maintainer"]:
-        lines.extend(["", "现有公开资料不足以确定原因，需要维护者进一步检查。"])
+        lines.extend(["", "现有公开资料不足以确定原因, 需要维护者进一步检查."])
     names = "、".join(f"`{label}`" for label in sorted(labels)) or "暂不添加标签"
-    lines.extend(["", f"分类：{names}。{safe_text(result['label_reason'])}"])
+    lines.extend(["", f"分类：{names}. {safe_text(result['label_reason'])}"])
     return "\n".join(lines)

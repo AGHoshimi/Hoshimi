@@ -1,4 +1,4 @@
-"""用评论中的操作记录和 GitHub 标签事件保留人工分类。"""
+"""用评论中的操作记录和 GitHub 标签事件保留人工分类."""
 
 import json
 import re
@@ -12,7 +12,7 @@ STATE_PATTERN = re.compile(r"\n<!-- hoshimi-issue-bot (\{[^\n]+\}) -->\s*$")
 
 
 def read_state(comment):
-    """只接受 GitHub Actions Bot 发布的本助手状态，忽略用户伪造的标记。"""
+    """只接受 GitHub Actions Bot 发布的本助手状态, 忽略用户伪造的标记."""
     user = comment.get("user") or {}
     if user.get("login") != BOT_LOGIN or user.get("type") != "Bot":
         return None
@@ -27,14 +27,14 @@ def read_state(comment):
 
 
 def with_state(body, state):
-    """将可恢复的操作记录写在回复末尾，不将 Issue 正文作为状态。"""
+    """将可恢复的操作记录写在回复末尾, 不将 Issue 正文作为状态."""
     visible = body.split(MARKER, 1)[0].rstrip()
     encoded = json.dumps(state, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     return f"{visible}\n\n{MARKER}{encoded} -->"
 
 
 def latest_label_events(events):
-    """按事件 ID 记录每个标签最近一次添加或删除操作。"""
+    """按事件 ID 记录每个标签最近一次添加或删除操作."""
     latest = {}
     for event in sorted(events, key=lambda item: item["id"]):
         if event.get("event") in {"labeled", "unlabeled"}:
@@ -43,7 +43,7 @@ def latest_label_events(events):
 
 
 def owned_labels(state, current, events):
-    """仅认领事件 ID 仍匹配的 Bot 标签；人工删除后重加即失去所有权。"""
+    """仅认领事件 ID 仍匹配的 Bot 标签；人工删除后重加即失去所有权."""
     if not state:
         return {}
     latest = latest_label_events(events)
@@ -63,7 +63,7 @@ def owned_labels(state, current, events):
 
 
 def select_labels(suggested, protected):
-    """保留人工类型及模块标签，只在剩余名额内采用 Bot 的建议。"""
+    """保留人工类型及模块标签, 只在剩余名额内采用 Bot 的建议."""
     selected = set()
     if not protected & TYPE_LABELS:
         selected.update(suggested & TYPE_LABELS)
@@ -73,7 +73,7 @@ def select_labels(suggested, protected):
 
 
 def make_plan(result, issue, previous, events, trigger):
-    """生成明确的增删计划，只删除本助手仍拥有的标签。"""
+    """生成明确的增删计划, 只删除本助手仍拥有的标签."""
     current = {label["name"] for label in issue["labels"]}
     owned = owned_labels(previous, current, events)
     protected = current - set(owned)
@@ -96,7 +96,7 @@ def make_plan(result, issue, previous, events, trigger):
 
 
 def apply_plan(api, path, comment, state):
-    """执行或恢复已公布的计划，重复运行不重发回复，也不覆盖新的人工标签。"""
+    """执行或恢复已公布的计划, 重复运行不重发回复, 也不覆盖新的人工标签."""
     issue = api.request(path)
     events = api.pages(path + "/events")
     current = {label["name"] for label in issue["labels"]}

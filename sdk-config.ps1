@@ -1,8 +1,8 @@
 #requires -Version 7.0
-# SDK 配置保持原长度写回 Unity 资源文件，不修改可执行代码。
+# SDK 配置保持原长度写回 Unity 资源文件, 不修改可执行代码.
 
 function Get-SdkBlock {
-    # 根据 TextAsset 名称定位唯一配置块并解密，拒绝不匹配的资源格式。
+    # 根据 TextAsset 名称定位唯一配置块并解密, 拒绝不匹配的资源格式.
     param([byte[]]$Bytes, [string]$Name)
     $binaryText = [Text.Encoding]::Latin1.GetString($Bytes)
     $nameOffset = $binaryText.IndexOf($Name, [StringComparison]::Ordinal)
@@ -30,7 +30,7 @@ function Get-SdkBlock {
 }
 
 function Set-SdkEndpoints {
-    # 保存官服配置并切换 prod 地址；切回官服时恢复原配置，保留资源文件的其他字节。
+    # 保存官服配置并切换 prod 地址；切回官服时恢复原配置, 保留资源文件的其他字节.
     param([string]$ResourcesPath, [string]$TargetMode, [int]$Port, [string]$BackupDir)
     $bytes = [IO.File]::ReadAllBytes($ResourcesPath)
     foreach ($entry in @(
@@ -43,15 +43,15 @@ function Set-SdkEndpoints {
         $backupPath = Join-Path $BackupDir ($entry.Name + '.sdk.bak')
         if (Test-Path -LiteralPath $backupPath) {
             $encoded = [IO.File]::ReadAllText($backupPath)
-            # 两个方向都先检查版本，避免写入本地配置后无法恢复官服。
+            # 两个方向都先检查版本, 避免写入本地配置后无法恢复官服.
             $check = [byte[]]$bytes.Clone()
             $backupBytes = [Text.Encoding]::ASCII.GetBytes($encoded)
-            if ($backupBytes.Length -ne $block.Length) { throw 'SDK 备份版本不匹配，请用启动器修复客户端后重新备份。' }
+            if ($backupBytes.Length -ne $block.Length) { throw 'SDK 备份版本不匹配, 请用启动器修复客户端后重新备份.' }
             [Array]::Copy($backupBytes, 0, $check, $block.Offset, $backupBytes.Length)
             $original = (Get-SdkBlock $check $entry.Name).Config
             $original.prod[$entry.Key] = $config.prod[$entry.Key]
             if (($original | ConvertTo-Json -Compress -Depth 30) -cne ($config | ConvertTo-Json -Compress -Depth 30)) {
-                throw 'SDK 配置已更新，请用启动器修复客户端并为新版本选择新的 -StateDir。'
+                throw 'SDK 配置已更新, 请用启动器修复客户端并为新版本选择新的 -StateDir.'
             }
         }
         if ($TargetMode -eq 'Local') {
@@ -75,7 +75,7 @@ function Set-SdkEndpoints {
                 finally { $encryptor.Dispose() }
             } finally { $aes.Dispose() }
         } elseif (Test-Path -LiteralPath $backupPath) {
-            # 前面的版本检查已读取原始编码，直接恢复。
+            # 前面的版本检查已读取原始编码, 直接恢复.
         } elseif ($currentUrl.Scheme -eq 'https' -and -not $currentUrl.IsLoopback) { continue }
         else { throw "缺少 SDK 官服备份：$($entry.Name)" }
         $updated = [Text.Encoding]::ASCII.GetBytes($encoded)

@@ -1,7 +1,7 @@
 #requires -Version 7.0
 <#
 .SYNOPSIS
-切换官服与 Hoshimi 本地服，分别保存 SDK 登录缓存。
+切换官服与 Hoshimi 本地服, 分别保存 SDK 登录缓存.
 .EXAMPLE
 pwsh -File ./scripts/switch-client.ps1 -Mode Local -ClientDir 'E:\AetherGazerLauncher\AetherGazer'
 .EXAMPLE
@@ -28,7 +28,7 @@ $prefsNames = @('ys_mix_prefs.json', 'ys_prefs.json')
 $modeLabels = @{ Local = '本地服'; Official = '官服'; Status = '查看状态' }
 
 function Get-ClientMode {
-    # 从入口 URL 判断当前环境，不读取登录令牌。
+    # 从入口 URL 判断当前环境, 不读取登录令牌.
     param([string]$ConfigPath)
     $config = Get-Content -LiteralPath $ConfigPath -Raw | ConvertFrom-Json
     $uri = [uri]$config.url
@@ -40,7 +40,7 @@ function Get-ClientMode {
 }
 
 function Get-SwitchHosts {
-    # 只移除指定域名的回环映射，同一行的其他域名和其他 hosts 行保持有效。
+    # 只移除指定域名的回环映射, 同一行的其他域名和其他 hosts 行保持有效.
     param([string]$Content, [string]$TargetMode)
     $lines = foreach ($line in ($Content -split '\r?\n')) {
         $parts = $line -split '#', 2
@@ -49,7 +49,7 @@ function Get-SwitchHosts {
         $matched = @($tokens[1..($tokens.Count - 1)] | Where-Object { $_ -in $domains })
         if (-not $matched.Count) { $line; continue }
         if ($tokens[0] -notin @('127.0.0.1', '::1')) {
-            if ($TargetMode -eq 'Local') { throw "hosts 存在非回环映射，请先检查：$line" }
+            if ($TargetMode -eq 'Local') { throw "hosts 存在非回环映射, 请先检查：$line" }
             $line; continue
         }
         $remaining = @($tokens[1..($tokens.Count - 1)] | Where-Object { $_ -notin $domains })
@@ -64,7 +64,7 @@ function Get-SwitchHosts {
 }
 
 function Save-CacheProfile {
-    # 保存当前模式的两份 SDK 缓存；缺失的文件也作为该模式的状态记录。
+    # 保存当前模式的两份 SDK 缓存；缺失的文件也作为该模式的状态记录.
     param([string]$ProfileDir)
     $null = New-Item -ItemType Directory -Path $ProfileDir -Force
     foreach ($name in $prefsNames) {
@@ -76,7 +76,7 @@ function Save-CacheProfile {
 }
 
 function Restore-CacheProfile {
-    # 恢复目标模式的缓存；首次切换无缓存时退出自动登录，交由客户端重新登录。
+    # 恢复目标模式的缓存；首次切换无缓存时退出自动登录, 交由客户端重新登录.
     param([string]$ProfileDir)
     $null = New-Item -ItemType Directory -Path $PrefsDir -Force
     foreach ($name in $prefsNames) {
@@ -88,7 +88,7 @@ function Restore-CacheProfile {
 }
 
 if (-not $ClientDir) {
-    throw '请通过 -ClientDir 或 AGL_CLIENT_DIR 指定包含 AetherGazer.exe 的游戏目录。'
+    throw '请通过 -ClientDir 或 AGL_CLIENT_DIR 指定包含 AetherGazer.exe 的游戏目录.'
 }
 $ClientDir = (Resolve-Path -LiteralPath $ClientDir).Path
 $urlPath = Join-Path $ClientDir 'AetherGazer_Data/StreamingAssets/url.txt'
@@ -100,13 +100,13 @@ $officialPath = Join-Path $StateDir 'official-url.bak'
 if (Test-Path -LiteralPath $statePath) {
     $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
     if ($state.clientDir -ne $ClientDir -or $state.prefsDir -ne [IO.Path]::GetFullPath($PrefsDir)) {
-        throw '此备份目录属于其他客户端或缓存目录，请用 -StateDir 指定不同目录。'
+        throw '此备份目录属于其他客户端或缓存目录, 请用 -StateDir 指定不同目录.'
     }
 }
 if (-not $Mode) {
     Write-Host "当前入口：$($modeLabels[$currentMode])"
-    $choice = Read-Host '1 = 本地服，2 = 官服，3 = 查看状态'
-    $Mode = switch ($choice) { '1' { 'Local' } '2' { 'Official' } '3' { 'Status' } default { throw '请选择 1、2 或 3。' } }
+    $choice = Read-Host '1 = 本地服, 2 = 官服, 3 = 查看状态'
+    $Mode = switch ($choice) { '1' { 'Local' } '2' { 'Official' } '3' { 'Status' } default { throw '请选择 1、2 或 3.' } }
 }
 if ($Mode -eq 'Status') {
     Write-Host "客户端：$ClientDir"
@@ -119,7 +119,7 @@ if ($Mode -eq 'Status') {
 if (Get-Process -Name AetherGazer -ErrorAction SilentlyContinue | Where-Object {
     -not $_.Path -or $_.Path -eq (Join-Path $ClientDir 'AetherGazer.exe')
 }) {
-    throw '请先退出游戏客户端，再切换环境。脚本不会强制结束游戏。'
+    throw '请先退出游戏客户端, 再切换环境. 脚本不会强制结束游戏.'
 }
 if (-not (Test-Path -LiteralPath $resourcesPath)) { throw "找不到 SDK 资源文件：$resourcesPath" }
 $hostsBefore = [IO.File]::ReadAllText($HostsPath)
@@ -133,7 +133,7 @@ if ($useSystemHosts) {
         $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
         $principal = [Security.Principal.WindowsPrincipal]::new($identity)
         if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-            throw '修改 hosts 需要管理员权限。请以管理员身份打开 PowerShell 7 后重试。'
+            throw '修改 hosts 需要管理员权限. 请以管理员身份打开 PowerShell 7 后重试.'
         }
     }
     $proxy = Get-ItemProperty -LiteralPath $proxyPath
@@ -143,23 +143,23 @@ if ($useSystemHosts) {
         $localProxy = $proxyServer -in @("127.0.0.1:$LocalPort", "localhost:$LocalPort")
         if ($localProxy) { $disableLocalProxy = $true }
         elseif ($Mode -eq 'Local' -and -not $localProxy) {
-            throw '当前系统代理已启用，可能覆盖 hosts 路由。请先关闭代理再切换；脚本不会更改其他代理配置。'
+            throw '当前系统代理已启用, 可能覆盖 hosts 路由. 请先关闭代理再切换；脚本不会更改其他代理配置.'
         }
     }
 }
-# 优先使用已有官服备份；当前已是本地服时，不能把本地 URL 当作官服备份。
+# 优先使用已有官服备份；当前已是本地服时, 不能把本地 URL 当作官服备份.
 $officialSource = $null
 if (Test-Path -LiteralPath $officialPath) { $officialSource = $officialPath }
 elseif ($OfficialConfigPath) { $officialSource = $OfficialConfigPath }
 elseif ($currentMode -eq 'Official') { $officialSource = $urlPath }
 if (-not $officialSource -or (Get-ClientMode $officialSource) -ne 'Official') {
-    throw '缺少有效官服入口备份。请用 -OfficialConfigPath 指向原始 url.txt。'
+    throw '缺少有效官服入口备份. 请用 -OfficialConfigPath 指向原始 url.txt.'
 }
 $null = New-Item -ItemType Directory -Path $StateDir -Force
 if (-not (Test-Path -LiteralPath $officialPath)) {
     Copy-Item -LiteralPath $officialSource -Destination $officialPath
 }
-# 保存失败回滚所需的原始字节，备份目录也保留首次使用时的配置。
+# 保存失败回滚所需的原始字节, 备份目录也保留首次使用时的配置.
 if (-not (Test-Path -LiteralPath (Join-Path $StateDir 'initial-hosts.bak'))) {
     Copy-Item -LiteralPath $HostsPath -Destination (Join-Path $StateDir 'initial-hosts.bak')
 }
@@ -190,14 +190,14 @@ try {
                     [Convert]::ToBase64String([IO.File]::ReadAllBytes($path)) -ceq [Convert]::ToBase64String($snapshot[$path])
                 if (-not $unchanged) { [IO.File]::WriteAllBytes($path, $snapshot[$path]) }
             } elseif (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path }
-        } catch { Write-Warning "无法回滚 $path，请使用备份恢复：$($_.Exception.Message)" }
+        } catch { Write-Warning "无法回滚 $path, 请使用备份恢复：$($_.Exception.Message)" }
     }
     if ($disableLocalProxy) { Set-ItemProperty -LiteralPath $proxyPath -Name ProxyEnable -Value 1 }
     throw $switchError
 }
 if ($useSystemHosts) {
-    try { Clear-DnsClientCache } catch { Write-Warning 'DNS 缓存刷新失败，请关闭客户端后执行 ipconfig /flushdns。' }
+    try { Clear-DnsClientCache } catch { Write-Warning 'DNS 缓存刷新失败, 请关闭客户端后执行 ipconfig /flushdns.' }
 }
-Write-Host "已切换：$($modeLabels[$Mode])。配置和两套 SDK 缓存保存在 $([IO.Path]::GetFullPath($StateDir))"
-if ($Mode -eq 'Local') { Write-Host 'SDK 使用本地 HTTP；资源使用官方 HTTPS CDN。无需导入本地证书。请先启动 hoshimi.exe。' }
-else { Write-Host '请通过官方启动器打开游戏；首次切回官服可能需要重新登录。' }
+Write-Host "已切换：$($modeLabels[$Mode]). 配置和两套 SDK 缓存保存在 $([IO.Path]::GetFullPath($StateDir))"
+if ($Mode -eq 'Local') { Write-Host 'SDK 使用本地 HTTP；资源使用官方 HTTPS CDN. 无需导入本地证书. 请先启动 hoshimi.exe.' }
+else { Write-Host '请通过官方启动器打开游戏；首次切回官服可能需要重新登录.' }

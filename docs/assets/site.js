@@ -1,4 +1,4 @@
-/* 为代码块添加语言工具栏与纯文本复制，保留原始高亮和命令内容。 */
+/* 为代码块添加语言工具栏与纯文本复制, 保留原始高亮和命令内容. */
 function installCodeCopy(hook) {
   hook.doneEach(function enhancePage() {
     const menu = document.querySelector('.sidebar-toggle');
@@ -47,7 +47,7 @@ function installCodeCopy(hook) {
   });
 }
 
-/* 在侧栏标题下显示文档维护日期，仅在站点挂载时创建一次。 */
+/* 在侧栏标题下显示文档维护日期, 仅在站点挂载时创建一次. */
 function installDocsUpdatedAt(hook, vm) {
   hook.mounted(function renderDocsUpdatedAt() {
     const updated = document.createElement('p');
@@ -63,7 +63,7 @@ function installDocsUpdatedAt(hook, vm) {
 window.$docsify = {
   name: 'Hoshimi 文档',
   nameLink: '#/',
-  // 修改文档内容时同步更新，格式为 YYYY-MM-DD。
+  // 修改文档内容时同步更新, 格式为 YYYY-MM-DD.
   docsUpdatedAt: '2026-12-19',
   homepage: 'README.md',
   loadSidebar: true,
