@@ -1,6 +1,6 @@
 # 常见问题速查（Troubleshooting）
 
-**安卓手机**　[免费激活](android.md#免费激活) · [授权复验和设备名额](android.md#复验和换机) · [安装、启动和断线问题](android.md#遇到问题). 下表适用于 Windows.
+**安卓手机**　[还在提示 QQ 激活](android.md#更新或回官服) · [注册或续期失败](android.md#注册或续期失败) · [离线和换机](android.md#离线和换机) · [安装、启动和断线问题](android.md#遇到问题). 下表适用于 Windows.
 
 ---
 

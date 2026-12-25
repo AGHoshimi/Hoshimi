@@ -6,7 +6,7 @@
 
 ## 你在哪台设备上玩？
 
-- **安卓手机**　[第一次安装](android.md) · [免费激活](android.md#免费激活) · [开始游戏](android.md#每次怎么玩) · [复验和换机](android.md#复验和换机) · [更新伴侣](android.md#更新或回官服) · [备份进度](android.md#备份进度)
+- **安卓手机**　[第一次安装](android.md) · [免费设备注册](android.md#免费设备注册) · [开始游戏](android.md#每次怎么玩) · [离线和换机](android.md#离线和换机) · [更新伴侣](android.md#更新或回官服) · [备份进度](android.md#备份进度)
 - **Windows 电脑**　[第一次安装](quickstart.md) · [再次启动](startup.md)
 
 ## Windows 常用操作
