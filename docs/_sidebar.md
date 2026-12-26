@@ -1,6 +1,6 @@
 - **开始使用**
   - [文档首页](/)
-  - [安卓游玩与限制](android.md)
+  - [安卓安装与使用](android.md)
   - [Windows 首次使用](quickstart.md)
   - [无陪伴服账号游玩教程](no-companion-account.md)
   - [Windows 日常启动](startup.md)
@@ -10,7 +10,7 @@
   - [保存进度与备份](backup.md)
   - [切回官服](switch-official.md)
 - **更多用法**
-  - [官服存档导入（实验功能）](official-import.md)
+  - [官服进度导入（实验功能）](official-import.md)
   - [GM 指令](gm.md)
   - [连接朋友的服务器](remote.md)
   - [进阶设置](advanced.md)

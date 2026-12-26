@@ -1,6 +1,6 @@
 # 如何上报问题
 
-先查看[常见问题](troubleshooting.md)、[功能与限制](features.md), 并搜索 [GitHub Issues](https://github.com/Enigfrank/Hoshimi/issues) 是否已有相同问题. 不同问题分别提交.
+先查看[常见问题](troubleshooting.md)、[功能与限制](features.md), 并搜索 [GitHub Issues](https://github.com/AGHoshimi/Hoshimi/issues) 是否已有相同问题. 不同问题分别提交.
 
 ## 收集信息
 
@@ -26,7 +26,7 @@
 
 ## 可复制的上报模板
 
-到[新建 Issue](https://github.com/Enigfrank/Hoshimi/issues/new)填写, 标题写清玩法和现象, 例如 `[古远虚影] 战斗胜利后无法结算`. 无法确认的项目写“未知”.
+到[新建 Issue](https://github.com/AGHoshimi/Hoshimi/issues/new)填写, 标题写清玩法和现象, 例如 `[古远虚影] 战斗胜利后无法结算`. 无法确认的项目写“未知”.
 
 ```markdown
 ### 环境

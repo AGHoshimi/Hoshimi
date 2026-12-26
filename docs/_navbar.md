@@ -1,3 +1,3 @@
-- [下载服务端](https://github.com/Enigfrank/Hoshimi/releases)
-- [GitHub](https://github.com/Enigfrank/Hoshimi)
-- [反馈问题](https://github.com/Enigfrank/Hoshimi/issues)
+- [下载服务端](https://github.com/AGHoshimi/Hoshimi/releases)
+- [GitHub](https://github.com/AGHoshimi/Hoshimi)
+- [反馈问题](https://github.com/AGHoshimi/Hoshimi/issues)
