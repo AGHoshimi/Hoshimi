@@ -39,7 +39,7 @@ Issue 事件始终检出默认分支. GitHub 要求工作流先进入默认分�
 先将上述 API 配置和有仓库读取权限的 `GITHUB_TOKEN` 放入当前进程环境变量, 再从仓库根目录运行：
 
 ```powershell
-$env:GITHUB_REPOSITORY = 'Enigfrank/Hoshimi'
+$env:GITHUB_REPOSITORY = 'AGHoshimi/Hoshimi'
 $env:ISSUE_BOT_DOCS_REF = git rev-parse HEAD
 python -B .github/issue-bot/main.py --preview 24 --output "$env:TEMP/hoshimi-issue-24.json"
 ```
